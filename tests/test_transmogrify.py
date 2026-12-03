@@ -17,3 +17,12 @@ def test_transmogrify_odd():
 
 def test_transmogrify_even():
     assert transmogrify([2, 4, 5, "Haiti"], "even", "sum") == 6
+
+def test_transmogrify_integer():
+    assert transmogrify([1, 5, 0.5, "Somalia"], "integer", "sum") == 6
+
+def test_transmogrify_max():
+    assert transmogrify([1, 5, 0.5, "Somalia"], "integer", "max") == 5
+
+def test_transmogrify_min():
+    assert transmogrify([1, 5, 0.5, "Somalia"], "integer", "min") == 1
