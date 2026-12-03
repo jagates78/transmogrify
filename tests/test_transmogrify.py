@@ -6,6 +6,9 @@ def test_transmogrify_sum():
 def test_transmogrify_multiply():
     assert transmogrify([3, 3], "odd", "multiply") == 9
 
+def test_transmogrify_multiply_empty():
+    assert transmogrify([3, 3], "even", "multiply") == 0
+
 def test_transmogrify_float():
     assert transmogrify([0.5, 3, "Afghanistan"], "float", "sum") == 3.5
 

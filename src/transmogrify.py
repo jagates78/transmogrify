@@ -7,21 +7,12 @@ def transmogrify(things, filter_predicate, operation):
             return True
         except:
             return False
-
-    if filter_predicate == 'float':
-        filtered_things = [float(x) for x in things if is_float(x)]
-    elif filter_predicate == 'odd':
-        filtered_things = [float(x) for x in things if is_float(x) and float(x) % 2 == 1]
-    elif filter_predicate == 'even':
-        filtered_things = [float(x) for x in things if is_float(x) and float(x) % 2 == 0]
-    else:
-        raise ValueError(f'Unknown filter predicate: {filter_predicate}')
-
-    if operation == 'sum':
-        result = sum(filtered_things)
-    elif operation == 'multiply':
-        result = math.prod(filtered_things) if filtered_things else 0
-    else:
-        raise ValueError(f'Unknown operation: {operation}')
-
-    return result
+    filters = {"float": is_float, 
+               "odd": lambda x: is_float(x) and float(x) % 2 == 1, 
+               "even": lambda x: is_float(x) and float(x) % 2 == 0}
+    filter_func = filters[filter_predicate]
+    filtered_things = list(filter(filter_func, things))
+    operations = {"sum": sum,
+                  "multiply": lambda x: math.prod(x) if x else 0}
+    func = operations[operation]
+    return func(filtered_things)
